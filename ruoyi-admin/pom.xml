@@ -56,7 +56,7 @@
 
         <dependency>
             <groupId>com.ruoyi</groupId>
-            <artifactId>ruoyi-manage</artifactId>
+            <artifactId>ruoyi-attendance</artifactId>
         </dependency>
 
     </dependencies>
