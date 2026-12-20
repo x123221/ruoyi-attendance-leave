@@ -51,7 +51,7 @@ public class AttendanceService {
         return info;
     }
 
-    @Transactional
+    @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public void punch(boolean out) {
         long uid = staff(true);
         require(db.queryForObject("select count(*) from att_leave where staff_id=? and state='已通过' and curdate() between start_day and end_day",Integer.class,uid)==0,"今天已批准休假");
@@ -63,7 +63,7 @@ public class AttendanceService {
         }
     }
 
-    @Transactional
+    @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public void save(Draft d) {
         long uid=staff(true);
         require(d.kind()!=null && Set.of("年假","事假","病假").contains(d.kind()),"请选择假别");
@@ -83,7 +83,7 @@ public class AttendanceService {
         require(db.update("delete from att_leave where id=? and staff_id=? and state='草稿'",id,staff(false))==1,"仅能删除本人草稿");
     }
 
-    @Transactional
+    @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public void submit(long id) {
         long uid=staff(true);
         var rows=db.queryForList("select * from att_leave where staff_id=? and id=? and state='草稿' for update",uid,id);
@@ -103,7 +103,7 @@ public class AttendanceService {
         db.update("update att_leave set state='待审批' where id=?",id);
     }
 
-    @Transactional
+    @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public void review(long id,Decision d) {
         long reviewer=SecurityUtils.getUserId();
         require(d.opinion()!=null && !d.opinion().isBlank() && d.opinion().length()<=150,"请输入1至150字意见");
@@ -121,3 +121,4 @@ public class AttendanceService {
         db.update("insert into att_review(leave_id,reviewer,opinion) values(?,?,?)",id,reviewer,d.opinion().trim());
     }
 }
+
