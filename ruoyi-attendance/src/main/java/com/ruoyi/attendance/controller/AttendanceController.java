@@ -83,8 +83,8 @@ public class AttendanceController {
     }
 
     @GetMapping("/list/{mode}")
-    public AjaxResult list(@PathVariable("mode") String mode,@RequestParam("state") String state,
-            @RequestParam("key") String key,@RequestParam("page") int page) {
+    public AjaxResult list(@PathVariable("mode") String mode,@RequestParam(value="state",defaultValue="") String state,
+            @RequestParam(value="key",defaultValue="") String key,@RequestParam("page") int page) {
         String sql=query(mode);
         long uid=SecurityUtils.getUserId();
         return AjaxResult.success(Map.of("total",db.queryForObject("select count(*)"+sql,Long.class,uid,state,state,key),
@@ -114,3 +114,4 @@ public class AttendanceController {
         }
     }
 }
+
