@@ -17,6 +17,7 @@ ruoyi:
 server:
   # 服务器的HTTP端口，默认为8080
   port: 8097
+  address: 127.0.0.1
   servlet:
     # 应用的访问路径
     context-path: /
@@ -145,3 +146,4 @@ xss:
   excludes: /system/notice
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
+
