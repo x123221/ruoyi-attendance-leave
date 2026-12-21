@@ -53,11 +53,11 @@ public class SwaggerConfig
     {
         return new Info()
             // 设置标题
-            .title("标题：若依管理系统_接口文档")
+            .title("员工考勤与请假审批系统接口文档")
             // 描述
-            .description("描述：用于管理集团旗下公司的人员信息,具体包括XXX,XXX模块...")
+            .description("基于若依框架，提供考勤打卡、请假申请和主管审批等接口。")
             // 作者信息
-            .contact(new Contact().name(ruoyiConfig.getName()))
+            .contact(new Contact().name("徐宏伟"))
             // 版本
             .version("版本号:" + ruoyiConfig.getVersion());
     }

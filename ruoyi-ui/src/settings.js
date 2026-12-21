@@ -62,7 +62,7 @@ export default {
   /**
    * 底部版权文本内容
    */
-  footerContent: 'Copyright © 2018-2026 RuoYi. All Rights Reserved.'
+  footerContent: '系统作者：徐宏伟　｜　Copyright © 2018-2026 RuoYi. All Rights Reserved.'
 }
 
 
